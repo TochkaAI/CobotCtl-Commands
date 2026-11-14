@@ -13,7 +13,7 @@ namespace command {
 /**
   Команда используется для получения/передачи координат камеры
 */
-extern const QUuidEx Coordinates;
+DECLARE_PPROTO_COMMAND(Coordinates)
 
 } // namespace command
 

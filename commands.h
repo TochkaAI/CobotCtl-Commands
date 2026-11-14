@@ -16,99 +16,99 @@ namespace command {
 /**
   Команда возвращает информацию о доступных планах (статических/динамических)
 */
-extern const QUuidEx CobotPlanList;
+DECLARE_PPROTO_COMMAND(CobotPlanList)
 
 /**
   Команда возвращает информацию о текущем плане выполнения. Отсутствие контента
   в ответном сообщении говорит о том, что никакой план не выполняется
 */
-extern const QUuidEx CobotActivePlan;
+DECLARE_PPROTO_COMMAND(CobotActivePlan)
 
 /**
   Команда возвращает информацию о статическом плане выполнения
 */
-extern const QUuidEx CobotPlanInfo;
+DECLARE_PPROTO_COMMAND(CobotPlanInfo)
 
 /**
   Команда возвращает информацию о динамическом плане выполнения
 */
-extern const QUuidEx CobotDynamicPlanInfo;
+DECLARE_PPROTO_COMMAND(CobotDynamicPlanInfo)
 
 /**
   Команда создает/обновляет динамический план выполнения
 */
-extern const QUuidEx CobotDynamicPlanUpdate;
+DECLARE_PPROTO_COMMAND(CobotDynamicPlanUpdate)
 
 /**
   Команда удаляет динамический план выполнения
 */
-extern const QUuidEx CobotDynamicPlanRemove;
+DECLARE_PPROTO_COMMAND(CobotDynamicPlanRemove)
 
 /**
   Выполнить план перемещений
 */
-extern const QUuidEx CobotExecutePlan;
+DECLARE_PPROTO_COMMAND(CobotExecutePlan)
 
 /**
   Остановить выполнение текущего плана
 */
-extern const QUuidEx CobotStopExecution;
+DECLARE_PPROTO_COMMAND(CobotStopExecution)
 
 /**
   Команда останавливает/возобновляет выполнение текущего  плана.  Остановка
   осуществляется через передачу в поле tag(0) значения 1. Для возобновления
   выполнения плана надо передать в tag(0) значения 0
 */
-extern const QUuidEx CobotPauseExecution;
+DECLARE_PPROTO_COMMAND(CobotPauseExecution)
 
 /**
   Команда возвращает информацию по последнему действию кобота
 */
-extern const QUuidEx CobotLastAction;
+DECLARE_PPROTO_COMMAND(CobotLastAction)
 
 /**
   Событие эмитируется в момент начала выполнения cobot-плана
 */
-extern const QUuidEx CobotPlanBegin;
+DECLARE_PPROTO_EVENT(CobotPlanBegin)
 
 /**
   Событие эмитируется в момент окончания выполнения cobot-плана
 */
-extern const QUuidEx CobotPlanEnd;
+DECLARE_PPROTO_EVENT(CobotPlanEnd)
 
 /**
   Событие эмитируется в момент начала и окончания выполнения действия в рамках
   выполнения cobot-плана
 */
-extern const QUuidEx CobotPlanAction;
+DECLARE_PPROTO_EVENT(CobotPlanAction)
 
 /**
   Событие эмитируется в моменты, когда происходит движение кобота по координа-
   там траектории. Событие эмитируется на протяжении выполнения всего плана.
 */
-extern const QUuidEx CobotMoveProgress;
+DECLARE_PPROTO_EVENT(CobotMoveProgress)
 
 /**
   Команда возвращает текущие координаты кобота
 */
-extern const QUuidEx CobotCurrentPose;
+DECLARE_PPROTO_COMMAND(CobotCurrentPose)
 
 /**
   Команда возвращает статус рабочего состояния кобота. В активном состоянии
   поле tag(0) будет содержать значения 1, в состоянии остановки поле tag(0)
   будет содержать 0.
 */
-extern const QUuidEx CobotPowerInfo;
+DECLARE_PPROTO_COMMAND(CobotPowerInfo)
 
 /**
   Команда переводит кобота в активное состояние
 */
-extern const QUuidEx CobotPowerOn;
+DECLARE_PPROTO_COMMAND(CobotPowerOn)
 
 /**
   Команда переводит кобота в состояние остановки
 */
-extern const QUuidEx CobotPowerOff;
+DECLARE_PPROTO_COMMAND(CobotPowerOff)
 
 } // namespace command
 
