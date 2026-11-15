@@ -1,4 +1,4 @@
-#include "commands/cobot_pose.h"
+#include "cobot_pose.h"
 
 namespace pproto::data {
 

@@ -25,21 +25,22 @@ Product {
     cpp.cxxFlags: project.cxxFlags
     cpp.cxxLanguageVersion: project.cxxLanguageVersion
 
-    cpp.includePaths: [".."]
+    cpp.includePaths: ["."]
 
     files: [
+        "cobot_coord.cpp",
+        "cobot_coord.h",
         "cobot_pose.cpp",
         "cobot_pose.h",
         "commands.cpp",
         "commands.h",
-        "coordinates.cpp",
-        "coordinates.h",
         "error.h",
     ]
 
     Export {
         Depends { name: "cpp" }
         cpp.includePaths: [
+            FileInfo.joinPaths(exportingProduct.sourceDirectory, "."),
             FileInfo.joinPaths(exportingProduct.sourceDirectory, ".."),
         ]
     }

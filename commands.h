@@ -6,7 +6,7 @@
 #include "pproto/commands/base.h"
 #include "pproto/commands/identity.h"
 
-#include "commands/cobot_pose.h"
+#include "cobot_pose.h"
 
 namespace pproto {
 namespace command {

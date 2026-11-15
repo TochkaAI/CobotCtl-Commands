@@ -3,7 +3,7 @@
 #include "pproto/commands/base.h"
 #include "pproto/commands/time_spec.h"
 
-#include "commands/cobot_pose.h"
+#include "cobot_pose.h"
 
 namespace pproto {
 namespace command {
@@ -11,9 +11,9 @@ namespace command {
 //----------------------------- Список команд --------------------------------
 
 /**
-  Команда используется для получения/передачи координат камеры
+  Событие используется для передачи координат камеры
 */
-DECLARE_PPROTO_COMMAND(Coordinates)
+DECLARE_PPROTO_EVENT(CobotCoordinates)
 
 } // namespace command
 
@@ -21,10 +21,10 @@ DECLARE_PPROTO_COMMAND(Coordinates)
 
 namespace data {
 
-struct Coordinates : Data<&command::Coordinates,
-                           Message::Type::Event>
+struct CobotCoordinates : Data<&command::CobotCoordinates,
+                                Message::Type::Event>
 {
-    typedef container_ptr<Coordinates> Ptr;
+    typedef container_ptr<CobotCoordinates> Ptr;
 
     // Глобальные координаты TCP кобота. Формат: x, y, z, rx, ry, rz
     CobotPose globalPose;
@@ -45,7 +45,7 @@ struct Coordinates : Data<&command::Coordinates,
 };
 
 template<typename This, typename Packer>
-Packer& Coordinates::jserialize(const This* ct, Packer& p)
+Packer& CobotCoordinates::jserialize(const This* ct, Packer& p)
 {
     This* t = const_cast<This*>(ct);
 
