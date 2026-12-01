@@ -19,6 +19,7 @@ REGISTRY_PPROTO_COMMAND(CobotPlanEnd,           "d346775f-e071-45c2-8f81-7504263
 REGISTRY_PPROTO_COMMAND(CobotPlanAction,        "8f02448e-4020-4bdd-aa95-6f55b53ec5d6", SINGLPROC)
 REGISTRY_PPROTO_COMMAND(CobotMoveProgress,      "bc0e00f5-e60f-4038-816a-dfe1d97716e9", SINGLPROC)
 REGISTRY_PPROTO_COMMAND(CobotCurrentPose,       "58e3b0da-05ca-40b5-ae55-d4f58c079f7c", SINGLPROC)
+REGISTRY_PPROTO_COMMAND(CobotUserCoord,         "de5070ae-b651-4014-956b-975417cfdff5", SINGLPROC)
 REGISTRY_PPROTO_COMMAND(CobotPowerInfo,         "29f7a7c2-829f-44a6-a8b9-cfa911f1b534", SINGLPROC)
 REGISTRY_PPROTO_COMMAND(CobotPowerOn,           "ff5c9604-b2ad-408d-a9e4-787c6a805d66", SINGLPROC)
 REGISTRY_PPROTO_COMMAND(CobotPowerOff,          "8f64c764-80f0-45ac-b9ec-b1a207cd7135", SINGLPROC)
@@ -132,6 +133,7 @@ void CobotActionInfo::toRaw(bserial::DataStream& stream) const
     stream << error;
     stream << indexAction;
     stream << totalActions;
+    stream << userCoord;
     B_SERIALIZE_RETURN
 }
 
@@ -145,7 +147,7 @@ void CobotActionInfo::fromRaw(const bserial::RawVector& vect)
     stream >> phase;
     stream >> error;
     stream >> indexAction;
-    stream >> totalActions;
+    stream >> userCoord;
     B_DESERIALIZE_END
 }
 
@@ -599,6 +601,36 @@ void CobotCurrentPoseA::fromRaw(const bserial::RawVector& vect)
     stream >> dimension;
     stream >> joints;
     stream >> tcpPose;
+    B_DESERIALIZE_END
+}
+
+void CobotUserCoord::toRaw(bserial::DataStream& stream) const
+{
+    B_SERIALIZE_V1
+    stream << dimension;
+    B_SERIALIZE_RETURN
+}
+
+void CobotUserCoord::fromRaw(const bserial::RawVector& vect)
+{
+    B_DESERIALIZE_V1(vect)
+    stream >> dimension;
+    B_DESERIALIZE_END
+}
+
+void CobotUserCoordA::toRaw(bserial::DataStream& stream) const
+{
+    B_SERIALIZE_V1
+    stream << dimension;
+    stream << pose;
+    B_SERIALIZE_RETURN
+}
+
+void CobotUserCoordA::fromRaw(const bserial::RawVector& vect)
+{
+    B_DESERIALIZE_V1(vect)
+    stream >> dimension;
+    stream >> pose;
     B_DESERIALIZE_END
 }
 

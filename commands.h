@@ -94,6 +94,11 @@ DECLARE_PPROTO_EVENT(CobotMoveProgress)
 DECLARE_PPROTO_COMMAND(CobotCurrentPose)
 
 /**
+  Команда возвращает нулевую точку пользовательской системы координат
+*/
+DECLARE_PPROTO_COMMAND(CobotUserCoord)
+
+/**
   Команда возвращает статус рабочего состояния кобота. В активном состоянии
   поле tag(0) будет содержать значения 1, в состоянии остановки поле tag(0)
   будет содержать 0.
@@ -277,6 +282,10 @@ struct CobotActionInfo
     // Общее количество действий
     int totalActions = {-1};
 
+    // Нулевая точка пользовательской системы координат. Если пользовательская
+    // система координат не задана - возвращается пустой список
+    CobotPose userCoord;
+
     CobotActionState state = {CobotActionState::Unknown};
     CobotActionPhase phase = {CobotActionPhase::Unknown};
 
@@ -290,6 +299,7 @@ struct CobotActionInfo
         J_SERIALIZE_MAP_ITEM( "action"        , action       )
         J_SERIALIZE_MAP_ITEM( "index_action"  , indexAction  )
         J_SERIALIZE_MAP_ITEM( "total_actions" , totalActions )
+        J_SERIALIZE_MAP_ITEM( "user_coord"    , userCoord    )
         J_SERIALIZE_MAP_ITEM( "state"         , state        )
         J_SERIALIZE_MAP_ITEM( "phase"         , phase        )
         J_SERIALIZE_MAP_ITEM( "error"         , error        )
@@ -751,9 +761,38 @@ struct CobotCurrentPoseA : Data<&command::CobotCurrentPose,
     DECLARE_B_SERIALIZE_FUNC
 
     J_SERIALIZE_BEGIN
+        J_SERIALIZE_MAP_ITEM( "dimension" , dimension )
+        J_SERIALIZE_MAP_ITEM( "joints"    , joints    )
+        J_SERIALIZE_MAP_ITEM( "tcp_pose"  , tcpPose   )
+    J_SERIALIZE_END
+};
+
+struct CobotUserCoord : Data<&command::CobotUserCoord,
+                              Message::Type::Command>
+{
+    CobotDimension dimension;
+
+    DECLARE_B_SERIALIZE_FUNC
+
+    J_SERIALIZE_BEGIN
         J_SERIALIZE_MAP_OPT( "dimension" , dimension )
-        J_SERIALIZE_MAP_OPT( "joints"    , joints    )
-        J_SERIALIZE_MAP_OPT( "tcp_pose"  , tcpPose   )
+    J_SERIALIZE_END
+};
+
+struct CobotUserCoordA : Data<&command::CobotUserCoord,
+                               Message::Type::Answer>
+{
+    CobotDimension dimension;
+
+    // Нулевая точка пользовательской системы координат. Если пользовательская
+    // система координат не задана - возвращается пустой список
+    CobotPose pose;
+
+    DECLARE_B_SERIALIZE_FUNC
+
+    J_SERIALIZE_BEGIN
+        J_SERIALIZE_MAP_ITEM( "dimension" , dimension )
+        J_SERIALIZE_MAP_ITEM( "pose"      , pose;     )
     J_SERIALIZE_END
 };
 
